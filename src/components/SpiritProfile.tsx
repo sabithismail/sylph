@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { POST_COLUMNS, getSupabase, type PostRow } from "@/lib/supabase";
 import { fetchReactions, type Reacts } from "@/lib/reactions";
 import { fetchFindable } from "@/lib/handles";
+import { blockUser, unblockUser } from "@/lib/blocks";
 import Avatar from "./Avatar";
 import OwnerMark from "./OwnerMark";
 import { CREATOR_ID } from "@/lib/avatars";
@@ -23,6 +24,7 @@ export default function SpiritProfile({ name }: { name: string }) {
   const [rel, setRel] = useState<"none" | "requested" | "incoming" | "spirit">("none");
   const [handle, setHandle] = useState<{ platform: string; handle: string } | null>(null);
   const [note, setNote] = useState("");
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
     const sb = getSupabase();
@@ -41,6 +43,8 @@ export default function SpiritProfile({ name }: { name: string }) {
       const f = await fetchFindable([data.id]);
       if (alive) setCanFind(f.has(data.id));
       if (me && me.id !== data.id) {
+        const { data: bl } = await sb.from("blocks").select("blocked_id").eq("blocked_id", data.id).maybeSingle();
+        if (alive) setBlocked(Boolean(bl));
         const { data: sp } = await sb.from("spirits").select("requester_id,addressee_id,status");
         const row = (sp ?? []).find(
           (x) => (x.requester_id === me.id && x.addressee_id === data.id) || (x.addressee_id === me.id && x.requester_id === data.id),
@@ -72,6 +76,21 @@ export default function SpiritProfile({ name }: { name: string }) {
     setNote("Request sent. They'll see it in their spirits.");
   }
 
+  async function toggleBlock() {
+    if (!prof) return;
+    if (!blocked && !window.confirm(`Block ${prof.display_name}? You won't see their posts, and they can't send you spirit requests or likes.`)) return;
+    const ok = blocked ? await unblockUser(prof.id) : await blockUser(prof.id);
+    if (!ok) return setNote("Couldn't do that. Please try again.");
+    setBlocked(!blocked);
+    if (!blocked) {
+      setRel("none");
+      setPosts([]);
+      setNote("Blocked. Their posts are hidden from you.");
+    } else {
+      setNote("Unblocked. Reload to see their posts.");
+    }
+  }
+
   async function showHandle() {
     const sb = getSupabase();
     if (!sb || !prof) return;
@@ -97,7 +116,7 @@ export default function SpiritProfile({ name }: { name: string }) {
       </div>
       {!isMe && (
         <div className="flex flex-wrap items-center gap-3">
-          {rel === "none" && (
+          {rel === "none" && !blocked && (
             <button type="button" onClick={request} className="rounded-full bg-moss px-5 py-2.5 text-sm font-semibold text-[#f1f3e8] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]">
               Become a spirit
             </button>
@@ -111,6 +130,11 @@ export default function SpiritProfile({ name }: { name: string }) {
             <a href={`https://${handle.platform === "instagram" ? "instagram.com" : "facebook.com"}/${handle.handle}`} target="_blank" rel="noopener noreferrer" className="text-base text-mist underline underline-offset-4">
               {handle.platform === "instagram" ? "Instagram" : "Facebook"}: {handle.handle}
             </a>
+          )}
+          {me && (
+            <button type="button" onClick={toggleBlock} className="px-1 py-1 text-sm text-sage underline underline-offset-4">
+              {blocked ? "Unblock" : "Block"}
+            </button>
           )}
           {note && <span role="status" className="text-sm text-sage">{note}</span>}
         </div>

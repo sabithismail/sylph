@@ -8,6 +8,7 @@ import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
 import "./globals.css";
 import CatGuide from "@/components/CatGuide";
+import PwaRegister from "@/components/PwaRegister";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://sylphgarden.vercel.app"),
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body>
         {children}
         <CatGuide />
+        <PwaRegister />
       </body>
     </html>
   );

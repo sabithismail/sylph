@@ -5,6 +5,8 @@ import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
 import ReadAloud from "./ReadAloud";
 import WriteTools from "./WriteTools";
+import MoodPicker from "./MoodPicker";
+import type { MoodId } from "@/lib/moods";
 import Loader from "./Loader";
 import { GRAMMAR } from "@/lib/poem";
 import { PRESETS, VOICES, WORDS_MAX, WORDS_MIN, type StoryVoice } from "@/lib/story";
@@ -23,6 +25,7 @@ const script = { fontFamily: "var(--font-script)", fontWeight: 700 } as const;
 
 export default function StoryWizard() {
   const uid = useId();
+  const [mood, setMood] = useState<MoodId | "">("");
   const [step, setStep] = useState<Step>("past");
   const [past, setPast] = useState("");
   const [words, setWords] = useState(400);
@@ -44,7 +47,7 @@ export default function StoryWizard() {
     setError("");
     setCare("");
     try {
-      const res = await authedPost("/api/story", { past, words, grammar, voice, oldEnglish });
+      const res = await authedPost("/api/story", { past, words, grammar, voice, oldEnglish, mood });
       const data = await res.json();
       if (data.care) {
         setCare(data.message as string);
@@ -121,6 +124,7 @@ export default function StoryWizard() {
             />
             <p className="text-sm text-sage">{past.trim().length}/2000</p>
             <WriteTools onText={(t) => setPast((cur) => ((cur.trim() ? cur.trimEnd() + " " : "") + t.trim()).slice(0, 2000))} />
+            <MoodPicker value={mood} onChange={setMood} />
           </div>
           <div className="flex justify-end">
             <button type="button" className={btnPrimary} disabled={!pastOk} onClick={() => setStep("shape")}>

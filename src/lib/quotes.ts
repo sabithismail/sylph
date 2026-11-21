@@ -1,3 +1,4 @@
+import { moodLine, parseMood, type MoodId } from "./moods";
 import { CARE_MESSAGE, CRAFT, RISK } from "./poem";
 
 export { CARE_MESSAGE, RISK };
@@ -41,7 +42,7 @@ export const QUOTES: string[] = [
 export const DEMO_QUOTE =
   "Even the longest night keeps a seed beneath its coat, waiting for rain.";
 
-export type QuoteRequest = { past: string };
+export type QuoteRequest = { past: string; mood?: MoodId };
 
 export function parseQuoteRequest(
   body: unknown,
@@ -52,7 +53,7 @@ export function parseQuoteRequest(
     : "";
   if (past.length < 10) return { ok: false, error: "Tell Sylph a little more, even a sentence or two." };
   if (past.length > 1200) return { ok: false, error: "Please keep it under 1200 characters." };
-  return { ok: true, req: { past } };
+  return { ok: true, req: { past, mood: parseMood((body as Record<string, unknown>).mood) } };
 }
 
 export function buildQuotePrompts(r: QuoteRequest) {
@@ -64,5 +65,5 @@ export function buildQuotePrompts(r: QuoteRequest) {
     CRAFT,
     'Reply with JSON only: {"quote": string}.',
   ].join(" ");
-  return { system, user: `The person's experience:\n"""\n${r.past}\n"""` };
+  return { system, user: `The person's experience:\n"""\n${r.past}\n"""${moodLine(r.mood)}` };
 }

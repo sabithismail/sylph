@@ -4,6 +4,8 @@ import { useId, useState } from "react";
 import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
 import WriteTools from "./WriteTools";
+import MoodPicker from "./MoodPicker";
+import type { MoodId } from "@/lib/moods";
 import SignInGate from "./SignInGate";
 import Loader from "./Loader";
 import { QUOTES } from "@/lib/quotes";
@@ -23,6 +25,7 @@ function pick(not?: number) {
 
 export default function QuoteStudio() {
   const uid = useId();
+  const [mood, setMood] = useState<MoodId | "">("");
   const [tab, setTab] = useState<Tab>("random");
 
   const [idx, setIdx] = useState(0);
@@ -53,7 +56,7 @@ export default function QuoteStudio() {
     setError("");
     setCare("");
     try {
-      const res = await authedPost("/api/quote", { past });
+      const res = await authedPost("/api/quote", { past, mood });
       const data = await res.json();
       if (data.care) setCare(data.message as string);
       else if (!res.ok) setError(data.error ?? "Something went wrong. Please try again.");
@@ -117,6 +120,7 @@ export default function QuoteStudio() {
             style={{ fontFamily: "var(--font-hand)", fontSize: "1.4rem" }}
           />
           <WriteTools onText={(t) => setPast((cur) => ((cur.trim() ? cur.trimEnd() + " " : "") + t.trim()).slice(0, 1200))} />
+          <MoodPicker value={mood} onChange={setMood} />
           {loading && <Loader size={52} phrases={["Sylph is listening…", "Looking for the right image…", "Folding it into a line…"]} />}
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm text-sage">{past.trim().length}/1200</p>

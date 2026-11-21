@@ -1,3 +1,4 @@
+import { moodLine, parseMood, type MoodId } from "./moods";
 export type PoemForm =
   | "free"
   | "sonnet"
@@ -74,6 +75,7 @@ export type PoemRequest = {
   lines: number;
   grammar: 1 | 2 | 3 | 4 | 5;
   oldEnglish: boolean;
+  mood?: MoodId;
 };
 
 export const STORY_MIN = 10;
@@ -112,6 +114,7 @@ export function parseRequest(
       lines,
       grammar: grammar as PoemRequest["grammar"],
       oldEnglish: b.oldEnglish === true,
+      mood: parseMood(b.mood),
     },
   };
 }
@@ -179,6 +182,6 @@ export function buildPrompts(r: PoemRequest) {
     .filter(Boolean)
     .join("\n");
 
-  const user = `${rules}\n\nThe person's story, to turn into a poem:\n"""\n${r.story}\n"""`;
+  const user = `${rules}\n\nThe person's story, to turn into a poem:\n"""\n${r.story}\n"""${moodLine(r.mood)}`;
   return { system, user };
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useState } from "react";
+import { fetchBlocked, unblockUser } from "@/lib/blocks";
 import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "./useAuth";
 import Avatar from "./Avatar";
@@ -29,6 +30,10 @@ export default function Me() {
   const [bio, setBio] = useState("");
   const [pmsg, setPmsg] = useState("");
   const [names, setNames] = useState<Record<string, string>>({});
+  const [blockedList, setBlockedList] = useState<{ id: string; name: string }[]>([]);
+  useEffect(() => {
+    void fetchBlocked().then(setBlockedList);
+  }, []);
 
   const load = useCallback(async () => {
     const sb = getSupabase();
@@ -208,6 +213,28 @@ export default function Me() {
           </div>
         ))}
       </section>
+
+      {blockedList.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h3 className="text-2xl text-mist" style={{ fontFamily: "var(--font-script)", fontWeight: 700 }}>Blocked</h3>
+          <ul className="flex flex-col gap-2">
+            {blockedList.map((b) => (
+              <li key={b.id} className="flex items-center justify-between gap-3 rounded-2xl border border-stone bg-deep px-4 py-3">
+                <span className="text-base text-mist">{b.name}</span>
+                <button
+                  type="button"
+                  className={btn}
+                  onClick={async () => {
+                    if (await unblockUser(b.id)) setBlockedList((l) => l.filter((x) => x.id !== b.id));
+                  }}
+                >
+                  Unblock
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <JournalList me={me} />
 

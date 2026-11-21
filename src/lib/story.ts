@@ -1,3 +1,4 @@
+import { moodLine, parseMood, type MoodId } from "./moods";
 import { CRAFT, GRAMMAR } from "./poem";
 
 export type StoryVoice = "me" | "tale";
@@ -8,6 +9,7 @@ export type StoryRequest = {
   grammar: 1 | 2 | 3 | 4 | 5;
   voice: StoryVoice;
   oldEnglish: boolean;
+  mood?: MoodId;
 };
 
 export const WORDS_MIN = 100;
@@ -38,7 +40,7 @@ export function parseStoryRequest(
   const voice: StoryVoice = b.voice === "tale" ? "tale" : "me";
   return {
     ok: true,
-    req: { past, words, grammar: grammar as StoryRequest["grammar"], voice, oldEnglish: b.oldEnglish === true },
+    req: { past, words, grammar: grammar as StoryRequest["grammar"], voice, oldEnglish: b.oldEnglish === true, mood: parseMood(b.mood) },
   };
 }
 
@@ -71,5 +73,5 @@ export function buildStoryPrompts(r: StoryRequest) {
       ? "Write in old English style: Early Modern English diction such as thee, thou, thy, hath and doth, used consistently."
       : "Write in natural modern English.",
   ].join("\n");
-  return { system, user: `${rules}\n\nThe person's past, to turn into a story:\n"""\n${r.past}\n"""` };
+  return { system, user: `${rules}\n\nThe person's past, to turn into a story:\n"""\n${r.past}\n"""${moodLine(r.mood)}` };
 }

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { getSupabase, type PostRow } from "@/lib/supabase";
 import { CREATOR_ID } from "@/lib/avatars";
 import { CARE_MESSAGE } from "@/lib/poem";
+import { blockUser } from "@/lib/blocks";
 import { REACTIONS, noReacts, type ReactionId, type Reacts } from "@/lib/reactions";
 import StyledCard from "./StyledCard";
 import Tilt from "./Tilt";
@@ -130,6 +131,13 @@ export default function PostCard({
     if (!sb || !me) return void needLogin();
     const { error } = await sb.from("reports").insert({ post_id: post.id, reporter_id: me.id });
     setNote(error && error.code !== "23505" ? "Couldn't send the report." : "Thank you. We'll look at it.");
+  }
+
+  async function block() {
+    if (!me) return void needLogin();
+    if (!window.confirm(`Block ${post.author_name}? You won't see their posts, and they can't send you spirit requests or likes.`)) return;
+    if (await blockUser(post.author_id)) onChange();
+    else setNote("Couldn't block. Please try again.");
   }
 
   async function remove() {
@@ -294,7 +302,10 @@ export default function PostCard({
             <button type="button" className={act} onClick={remove}>Delete</button>
           </>
         ) : (
-          <button type="button" className="px-1 py-1 text-sm text-sage underline underline-offset-4" onClick={report}>Report</button>
+          <>
+            <button type="button" className="px-1 py-1 text-sm text-sage underline underline-offset-4" onClick={report}>Report</button>
+            <button type="button" className="px-1 py-1 text-sm text-sage underline underline-offset-4" onClick={block}>Block</button>
+          </>
         )}
       </div>
       {rxOpen && (

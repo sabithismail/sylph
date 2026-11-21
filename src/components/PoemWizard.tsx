@@ -6,6 +6,8 @@ import Stylist from "./Stylist";
 import Loader from "./Loader";
 import ReadAloud from "./ReadAloud";
 import WriteTools from "./WriteTools";
+import MoodPicker from "./MoodPicker";
+import type { MoodId } from "@/lib/moods";
 import {
   FORMS,
   GRAMMAR,
@@ -37,6 +39,7 @@ const btnGhost =
 
 export default function PoemWizard() {
   const uid = useId();
+  const [mood, setMood] = useState<MoodId | "">("");
   const [step, setStep] = useState<Step>("story");
   const [story, setStory] = useState("");
   const [form, setForm] = useState<PoemForm>("free");
@@ -69,7 +72,7 @@ export default function PoemWizard() {
     setError("");
     setCare("");
     try {
-      const res = await authedPost("/api/write", { story, form, lines, grammar, oldEnglish });
+      const res = await authedPost("/api/write", { story, form, lines, grammar, oldEnglish, mood });
       const data = await res.json();
       if (data.care) {
         setCare(data.message as string);
@@ -178,6 +181,7 @@ export default function PoemWizard() {
               {!storyOk && story.length > 0 ? " · a little more, please" : ""}
             </p>
             <WriteTools onText={(t) => setStory((cur) => ((cur.trim() ? cur.trimEnd() + " " : "") + t.trim()).slice(0, STORY_MAX))} />
+            <MoodPicker value={mood} onChange={setMood} />
           </div>
 
           <div className="flex justify-end">
