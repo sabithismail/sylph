@@ -1,9 +1,9 @@
 import { getSupabase } from "./supabase";
 
 export const REACTIONS = [
-  { id: "felt", label: "Felt this", icon: "🌙" },
-  { id: "needed", label: "Needed this", icon: "🌱" },
-  { id: "held", label: "Held me", icon: "🕯️" },
+  { id: "felt", label: "Felt this", icon: "moon" },
+  { id: "needed", label: "Needed this", icon: "sprout" },
+  { id: "held", label: "Held me", icon: "candle" },
 ] as const;
 export type ReactionId = (typeof REACTIONS)[number]["id"];
 export type Reacts = Record<ReactionId, { n: number; mine: boolean }>;

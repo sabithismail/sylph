@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import BreatheButton from "./Breathe";
+import { LeafIcon, LiveDot, MicIcon } from "./Icons";
 
 type Rec = {
   lang: string;
@@ -80,12 +81,13 @@ export default function WriteTools({ onText }: { onText: (text: string) => void 
             type="button"
             onClick={toggle}
             aria-pressed={listening}
-            className={`rounded-full border px-4 py-2 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97] ${listening ? "border-glow bg-moss" : "border-stone"}`}
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97] ${listening ? "border-glow bg-moss" : "border-stone"}`}
           >
-            {listening ? "● Listening… tap to stop" : "🎙 Speak instead"}
+            {listening ? <LiveDot size={10} /> : <MicIcon size={17} />}
+            {listening ? "Listening… tap to stop" : "Speak instead"}
           </button>
         )}
-        <BreatheButton className="text-sm text-mist underline underline-offset-4">Feeling heavy? Take a breath</BreatheButton>
+        <BreatheButton className="inline-flex items-center gap-2 text-sm text-mist underline underline-offset-4"><LeafIcon size={16} />Feeling heavy? Take a breath</BreatheButton>
       </div>
       {listening && (
         <p className="text-sm text-sage" role="status">

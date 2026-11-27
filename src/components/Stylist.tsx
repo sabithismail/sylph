@@ -190,7 +190,7 @@ export default function Stylist({
           onClick={toPanel}
           className="sy-bubble fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-moss px-6 py-3 text-base font-semibold text-[#f1f3e8] shadow-xl ring-1 ring-glow/60 transition-transform duration-150 ease-out active:scale-[0.97]"
         >
-          Post or save ✦
+          Post or save
         </button>
       )}
     </section>

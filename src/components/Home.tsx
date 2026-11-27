@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Ambient from "./Ambient";
 import BreatheButton from "./Breathe";
+import { LeafIcon } from "./Icons";
 import DailySeed from "./DailySeed";
 import InstallButton from "./InstallButton";
 import Feed from "./Feed";
@@ -61,8 +62,9 @@ export default function Home() {
             Sit by the lantern. Whatever you carry, Sylph will help you turn it into something gentle.
           </p>
           <div>
-            <BreatheButton className="rounded-full border border-stone px-5 py-2.5 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]">
-              🌿 Take a breath
+            <BreatheButton className="inline-flex items-center gap-2 rounded-full border border-stone px-5 py-2.5 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]">
+              <LeafIcon size={17} />
+              Take a breath
             </BreatheButton>
           </div>
         </section>

@@ -38,19 +38,24 @@ export async function checkQuota(req: Request, ip: string): Promise<string | nul
     : null;
 }
 
-/** True when the request carries a valid signed-in user's token. */
-export async function verifyUser(req: Request): Promise<boolean> {
+/** The signed-in user's id for this request, or null. */
+export async function authUserId(req: Request): Promise<string | null> {
   const auth = req.headers.get("authorization");
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_KEY;
-  if (!auth?.startsWith("Bearer ") || !url || !key) return false;
+  if (!auth?.startsWith("Bearer ") || !url || !key) return null;
   try {
     const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
     const { data, error } = await sb.auth.getUser(auth.slice(7));
-    return !error && Boolean(data.user);
+    return !error && data.user ? data.user.id : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+/** True when the request carries a valid signed-in user's token. */
+export async function verifyUser(req: Request): Promise<boolean> {
+  return (await authUserId(req)) !== null;
 }
 
 export const SIGN_IN_MESSAGE = "Join Sylph (it's free) to write with it.";

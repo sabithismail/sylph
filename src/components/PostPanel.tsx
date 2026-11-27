@@ -135,7 +135,7 @@ export default function PostPanel({
               onClick={keep}
               className="rounded-full border border-stone px-5 py-3 text-base text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-60"
             >
-              {saved ? "Saved to your journal ✦" : "Keep in my journal"}
+              {saved ? "Saved to your journal" : "Keep in my journal"}
             </button>
           </div>
           <p className="text-sm text-sage">It posts exactly as the card above looks. Your journal is private; only you can see it. Posting as {me.name}. Your real name and email stay private.</p>

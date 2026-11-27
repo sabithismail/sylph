@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PhoneIcon } from "./Icons";
 
 type InstallEvent = Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -34,7 +35,7 @@ export default function InstallButton() {
     <div className="flex flex-col gap-1">
       <button
         type="button"
-        className="w-fit rounded-full border border-stone px-5 py-2.5 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]"
+        className="inline-flex w-fit items-center gap-2 rounded-full border border-stone px-5 py-2.5 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]"
         onClick={async () => {
           if (evt) {
             await evt.prompt();
@@ -43,7 +44,8 @@ export default function InstallButton() {
           } else setHint((h) => !h);
         }}
       >
-        📲 Keep Sylph on your phone
+        <PhoneIcon size={17} />
+        Keep Sylph on your phone
       </button>
       {hint && <p role="status">On iPhone: tap the Share button in Safari, then “Add to Home Screen”.</p>}
     </div>

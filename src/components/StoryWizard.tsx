@@ -280,7 +280,7 @@ export default function StoryWizard() {
             <button type="button" className={btnGhost} onClick={write} disabled={loading}>
               {loading ? "Writing…" : "Write another version"}
             </button>
-            <ReadAloud title={result.title} text={result.story} />
+            <ReadAloud title={result.title} text={result.story} kind="story" />
             <button type="button" className={btnGhost} onClick={() => setStep("shape")}>Change the shape</button>
             <button type="button" className={btnGhost} onClick={startOver}>Start over</button>
           </div>

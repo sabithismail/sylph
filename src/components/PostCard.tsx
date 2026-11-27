@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PetalIcon, ReactionIcon } from "./Icons";
 import { useEffect, useRef, useState } from "react";
 import { getSupabase, type PostRow } from "@/lib/supabase";
 import { CREATOR_ID } from "@/lib/avatars";
@@ -18,7 +19,7 @@ export type Relation = "none" | "requested" | "incoming" | "spirit";
 const COLLAPSED = 150; // px of the card shown before "Read more"
 
 const act =
-  "rounded-full border border-stone px-3 py-1 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-50";
+  "inline-flex items-center gap-1 rounded-full border border-stone px-3 py-1 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-50";
 
 export default function PostCard({
   post,
@@ -254,7 +255,7 @@ export default function PostCard({
                   aria-expanded={false}
                   className="absolute bottom-2 right-3 rounded-full border border-glow bg-night/80 px-4 py-1.5 text-sm font-semibold text-glow backdrop-blur-sm transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]"
                 >
-                  Read more ✦
+                  Read more
                 </button>
               )}
             </div>
@@ -278,7 +279,7 @@ export default function PostCard({
           {isLiked ? "♥" : "♡"} {likes}
         </button>
         <button type="button" className={act} onClick={() => setRxOpen((v) => !v)} aria-expanded={rxOpen} aria-label="React with a feeling">
-          {used.length ? used.map((r) => r.icon).join("") : "✦"}
+          {used.length ? used.map((r) => <ReactionIcon key={r.id} name={r.icon} size={15} />) : <PetalIcon size={15} />}
           {total > 0 ? ` ${total}` : ""}
         </button>
         {post.visibility === "public" && (
@@ -293,7 +294,7 @@ export default function PostCard({
         )}
         {!mine && canFind && (
           <button type="button" className={act} onClick={showHandle}>
-            {relation === "spirit" ? "Spirit ✦ Find them" : "Find them"}
+            {relation === "spirit" ? "Spirit · Find them" : "Find them"}
           </button>
         )}
         {mine ? (
@@ -318,7 +319,7 @@ export default function PostCard({
               onClick={() => react(r.id)}
               className={`rounded-full border px-3 py-1 text-sm text-mist ${rx[r.id].mine ? "border-glow bg-moss" : "border-stone"}`}
             >
-              {r.icon} {r.label}
+              <ReactionIcon name={r.icon} size={15} /> {r.label}
               {rx[r.id].n > 0 ? ` · ${rx[r.id].n}` : ""}
             </button>
           ))}
