@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
+import { fetchLetters, isReady } from "@/lib/letters";
+import { petalLabel } from "@/lib/petals";
 
 type Note = {
   id: string;
   actor_name: string;
-  kind: "like" | "reaction" | "spirit_request" | "spirit_accepted";
+  kind: "like" | "reaction" | "spirit_request" | "spirit_accepted" | "petal";
   post_id: string | null;
   detail: string | null;
   read: boolean;
@@ -21,6 +23,7 @@ function text(n: Note): string {
     case "like": return `${n.actor_name} liked your piece`;
     case "reaction": return `${n.actor_name} ${REACTION_TEXT[n.detail ?? ""] ?? "reacted to your piece"}`;
     case "spirit_request": return `${n.actor_name} wants to be your spirit`;
+    case "petal": return `${n.actor_name} sent you a petal: ${petalLabel(n.detail)}`;
     default: return `${n.actor_name} is now your spirit`;
   }
 }
@@ -37,6 +40,7 @@ function ago(iso: string): string {
 export default function NotificationBell() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [open, setOpen] = useState(false);
+  const [letters, setLetters] = useState(0);
   const box = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
@@ -48,6 +52,7 @@ export default function NotificationBell() {
       .order("created_at", { ascending: false })
       .limit(30);
     setNotes((data ?? []) as Note[]);
+    setLetters((await fetchLetters()).filter(isReady).length);
   }, []);
 
   useEffect(() => {
@@ -72,14 +77,14 @@ export default function NotificationBell() {
     };
   }, [open]);
 
-  const unread = notes.filter((n) => !n.read).length;
+  const unread = notes.filter((n) => !n.read).length + letters;
 
   async function toggle() {
     const next = !open;
     setOpen(next);
     if (next) {
       await load();
-      if (unread > 0) {
+      if (notes.some((n) => !n.read)) {
         const sb = getSupabase();
         await sb?.from("notifications").update({ read: true }).eq("read", false);
       }
@@ -112,8 +117,13 @@ export default function NotificationBell() {
       </button>
       {open && (
         <div role="region" aria-label="Notifications" className="absolute right-0 z-40 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-stone bg-deep p-3 shadow-xl">
+          {letters > 0 && (
+            <Link href="/me#letters" onClick={() => setOpen(false)} className="mb-1 flex rounded-xl bg-night px-3 py-2 text-sm text-mist hover:bg-moss">
+              {letters === 1 ? "A letter from past you is ready" : `${letters} letters from past you are ready`}
+            </Link>
+          )}
           {notes.length === 0 ? (
-            <p className="p-3 text-base text-mist" style={{ fontFamily: "var(--font-hand)" }}>Quiet for now. The garden will tell you when something blooms.</p>
+            <p className={`p-3 text-base text-mist ${letters ? "hidden" : ""}`} style={{ fontFamily: "var(--font-hand)" }}>Quiet for now. The garden will tell you when something blooms.</p>
           ) : (
             <>
               <ul className="flex max-h-80 flex-col gap-1 overflow-y-auto">

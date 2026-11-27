@@ -8,6 +8,7 @@ import Avatar from "./Avatar";
 import AvatarPicker from "./AvatarPicker";
 import GardenPlant from "./GardenPlant";
 import JournalList from "./JournalList";
+import LettersToSelf from "./LettersToSelf";
 import { AVATARS, CREATOR_ID, parseAvatar } from "@/lib/avatars";
 import { CARE_MESSAGE } from "@/lib/poem";
 
@@ -213,6 +214,8 @@ export default function Me() {
           </div>
         ))}
       </section>
+
+      <LettersToSelf />
 
       {blockedList.length > 0 && (
         <section className="flex flex-col gap-3">

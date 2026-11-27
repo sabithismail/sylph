@@ -6,6 +6,7 @@ import { POST_COLUMNS, getSupabase, type PostRow } from "@/lib/supabase";
 import { fetchReactions, type Reacts } from "@/lib/reactions";
 import { fetchFindable } from "@/lib/handles";
 import { blockUser, unblockUser } from "@/lib/blocks";
+import PetalSender from "./PetalSender";
 import Avatar from "./Avatar";
 import OwnerMark from "./OwnerMark";
 import { CREATOR_ID } from "@/lib/avatars";
@@ -124,13 +125,14 @@ export default function SpiritProfile({ name }: { name: string }) {
           {rel === "requested" && <span className="text-sm text-sage">Request sent</span>}
           {rel === "incoming" && <Link href="/me" className="rounded-full border border-stone px-4 py-2 text-sm text-mist">Wants to be your spirit</Link>}
           {canFind && (
-            <button type="button" onClick={showHandle} className="rounded-full border border-stone px-4 py-2 text-sm text-mist">{rel === "spirit" ? "Spirit ✦ Find them" : "Find them"}</button>
+            <button type="button" onClick={showHandle} className="rounded-full border border-stone px-4 py-2 text-sm text-mist">{rel === "spirit" ? "Spirit · Find them" : "Find them"}</button>
           )}
           {handle && (
             <a href={`https://${handle.platform === "instagram" ? "instagram.com" : "facebook.com"}/${handle.handle}`} target="_blank" rel="noopener noreferrer" className="text-base text-mist underline underline-offset-4">
               {handle.platform === "instagram" ? "Instagram" : "Facebook"}: {handle.handle}
             </a>
           )}
+          {me && !blocked && <PetalSender targetId={prof.id} name={prof.display_name} />}
           {me && (
             <button type="button" onClick={toggleBlock} className="px-1 py-1 text-sm text-sage underline underline-offset-4">
               {blocked ? "Unblock" : "Block"}

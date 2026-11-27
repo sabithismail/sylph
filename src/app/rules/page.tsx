@@ -53,6 +53,9 @@ export default function RulesPage() {
           <p className="text-base leading-relaxed text-mist">
             To write a piece, Sylph sends what you typed to Google&apos;s Gemini service. Sylph uses a free plan, and Google may keep and review inputs sent on free plans to improve its products. So please leave out real names, phone numbers, addresses and anything you would not want a stranger to read.
           </p>
+          <p className="text-base leading-relaxed text-mist">
+            Letters to future you are stored privately and only you can read them. When you press Listen with a poet voice, the text of that piece is sent to Gemini to be read aloud; the voices are AI-generated, not real people. &ldquo;Speak instead&rdquo; and &ldquo;Device voice&rdquo; use your browser&apos;s own speech service, which may send audio or text to its maker.
+          </p>
         </section>
 
         <section className="flex flex-col gap-3">

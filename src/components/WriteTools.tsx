@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import BreatheButton from "./Breathe";
 import { LeafIcon, LiveDot, MicIcon } from "./Icons";
+import AmbientSound from "./AmbientSound";
 
 type Rec = {
   lang: string;
@@ -89,6 +90,7 @@ export default function WriteTools({ onText }: { onText: (text: string) => void 
         )}
         <BreatheButton className="inline-flex items-center gap-2 text-sm text-mist underline underline-offset-4"><LeafIcon size={16} />Feeling heavy? Take a breath</BreatheButton>
       </div>
+      <AmbientSound />
       {listening && (
         <p className="text-sm text-sage" role="status">
           {interim ? `“${interim}”` : "Go ahead, I'm listening."} Your browser may send your voice to its speech service to turn it into text.
