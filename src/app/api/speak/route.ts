@@ -105,6 +105,7 @@ export async function POST(req: Request) {
         return new Response(new Uint8Array(r.wav), { headers: { "Content-Type": "audio/wav", "Cache-Control": "private, no-store" } });
       }
       if (r.status === 429) limited = true;
+      console.error(`[speak] model=${model} format=${format} voice=${voice.gemini} status=${r.status}`);
       if (r.status !== 400 && r.status !== 404) break; // only try the other shape when the request itself was rejected
     }
   }

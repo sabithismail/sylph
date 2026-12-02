@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 import { CARE_MESSAGE } from "@/lib/poem";
+import { BookIcon } from "./Icons";
 import type { Contrast } from "@/lib/styles";
 import StyledCard from "./StyledCard";
 import type { Me } from "./useAuth";
@@ -70,6 +72,12 @@ export default function JournalList({ me }: { me: NonNullable<Me> }) {
         My journal
       </h3>
       <p className="text-sm text-sage">Pieces you kept for yourself. Only you can see them.</p>
+      {items !== null && items.length > 0 && (
+        <Link href="/book" className="inline-flex w-fit items-center gap-2 rounded-full border border-stone px-4 py-2 text-sm text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]">
+          <BookIcon size={16} />
+          Make it a printable book
+        </Link>
+      )}
       {items === null ? (
         <p className="text-base text-sage">One moment…</p>
       ) : items.length === 0 ? (

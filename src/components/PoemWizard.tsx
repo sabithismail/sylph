@@ -6,6 +6,7 @@ import Stylist from "./Stylist";
 import Loader from "./Loader";
 import ReadAloud from "./ReadAloud";
 import WriteTools from "./WriteTools";
+import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
 import type { MoodId } from "@/lib/moods";
 import {
@@ -304,7 +305,7 @@ export default function PoemWizard() {
           {loading && <Loader phrases={["Sylph is listening…", "Gathering the words…", "Finding the right image…", "Tending the lines…"]} />}
           {error && (
             <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">
-              {error}
+              {error}<OwnWordsHint error={error} />
             </p>
           )}
 
@@ -347,7 +348,7 @@ export default function PoemWizard() {
 
           {error && (
             <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">
-              {error}
+              {error}<OwnWordsHint error={error} />
             </p>
           )}
 

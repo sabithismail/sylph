@@ -23,6 +23,7 @@
   --font-script: "Dancing Script", cursive;
   --font-hand: "Caveat", cursive;
   --font-ui: "DM Sans", system-ui, sans-serif;
+  --font-readable: "Atkinson Hyperlegible", system-ui, sans-serif;
 }
 
 html,
@@ -430,3 +431,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .sy-breath { animation: none; transform: scale(0.8); }
 }
+
+/* Comfort settings (set from the Comfort menu, applied as attributes on <html>) */
+html[data-text="large"] { font-size: 112.5%; }
+html[data-text="xl"] { font-size: 125%; }
+html[data-font="readable"] {
+  --font-script: var(--font-readable);
+  --font-hand: var(--font-readable);
+  --font-ui: var(--font-readable);
+}
+html[data-calm="1"] .sy-ambient { display: none; }
+html[data-calm="1"] *,
+html[data-calm="1"] *::before,
+html[data-calm="1"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-quiet="1"] [data-count] { display: none; }

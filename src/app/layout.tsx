@@ -6,6 +6,8 @@ import "@fontsource/caveat/600.css";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
+import "@fontsource/atkinson-hyperlegible/400.css";
+import "@fontsource/atkinson-hyperlegible/700.css";
 import "./globals.css";
 import CatGuide from "@/components/CatGuide";
 import PwaRegister from "@/components/PwaRegister";
@@ -27,7 +29,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply saved comfort settings before first paint so nothing flashes. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var c=JSON.parse(localStorage.getItem('sylph-comfort')||'{}'),d=document.documentElement;if(c.text==='large'||c.text==='xl')d.setAttribute('data-text',c.text);if(c.font==='readable')d.setAttribute('data-font','readable');if(c.calm)d.setAttribute('data-calm','1');if(c.quiet)d.setAttribute('data-quiet','1')}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         {children}
         <CatGuide />

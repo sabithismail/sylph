@@ -24,7 +24,7 @@ export default function Ambient() {
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.calm === "1") return;
     let raf = 0;
     const onMove = (e: PointerEvent) => {
       cancelAnimationFrame(raf);
@@ -44,7 +44,7 @@ export default function Ambient() {
     <div
       ref={root}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 overflow-hidden"
+      className="sy-ambient pointer-events-none fixed inset-0 overflow-hidden"
     >
       <span className="sy-mist" style={{ left: "-15vmax", top: "-10vmax" }} />
       <span className="sy-mist" style={{ right: "-20vmax", bottom: "-20vmax", animationDelay: "-12s" }} />

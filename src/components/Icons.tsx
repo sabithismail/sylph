@@ -105,3 +105,25 @@ export function ReactionIcon({ name, size = 16 }: { name: keyof typeof REACTION_
   const I = REACTION_ICONS[name];
   return <I size={size} />;
 }
+
+export const SlidersIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+    <circle cx="15" cy="7" r="2" />
+    <circle cx="9" cy="17" r="2" />
+  </Svg>
+);
+
+export const PenIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z" />
+    <path d="M14.5 6.5l3 3" />
+  </Svg>
+);
+
+export const BookIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />
+    <path d="M5 17a3 3 0 0 1 3-3h10" />
+  </Svg>
+);

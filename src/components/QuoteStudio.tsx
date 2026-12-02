@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
 import WriteTools from "./WriteTools";
+import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
 import type { MoodId } from "@/lib/moods";
 import SignInGate from "./SignInGate";
@@ -133,7 +134,7 @@ export default function QuoteStudio() {
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">{error}</p>
+        <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">{error}<OwnWordsHint error={error} /></p>
       )}
 
       {(tab === "random" || mine) && (

@@ -5,6 +5,7 @@ import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
 import ReadAloud from "./ReadAloud";
 import WriteTools from "./WriteTools";
+import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
 import type { MoodId } from "@/lib/moods";
 import Loader from "./Loader";
@@ -236,7 +237,7 @@ export default function StoryWizard() {
             <Loader phrases={["Sylph is listening…", "Walking back through the memory…", "Finding where the light gets in…", "Shaping the story. Longer ones take up to a minute…"]} />
           )}
           {error && (
-            <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">{error}</p>
+            <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">{error}<OwnWordsHint error={error} /></p>
           )}
           <div className="flex justify-between gap-3">
             <button type="button" className={btnGhost} onClick={() => setStep("shape")} disabled={loading}>Back</button>
@@ -272,7 +273,7 @@ export default function StoryWizard() {
           <p className="text-sm text-sage">{count} words · Tap the story to change anything. It&apos;s yours now.</p>
           <Stylist title={result.title} text={result.story} kind="story" />
           {error && (
-            <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">{error}</p>
+            <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">{error}<OwnWordsHint error={error} /></p>
           )}
           {loading && <Loader phrases={["Writing another version…", "Finding a different light…"]} />}
           <div className="flex flex-wrap gap-3">

@@ -4,6 +4,7 @@ import BreatheButton from "./Breathe";
 import { LeafIcon } from "./Icons";
 import DailySeed from "./DailySeed";
 import InstallButton from "./InstallButton";
+import ComfortMenu from "./ComfortMenu";
 import Feed from "./Feed";
 import Tilt from "./Tilt";
 import NavAccount from "./NavAccount";
@@ -34,6 +35,12 @@ const PATHS = [
     icon: (
       <path d="M6 22c0-6 2-10 7-12M7 22h5v5H7zM18 22c0-6 2-10 7-12M19 22h5v5h-5z" />
     ),
+  },
+  {
+    title: "Write it yourself",
+    href: "/write",
+    body: "No AI, no daily limit. Write your own poem, story or quote, then dress it up and share it.",
+    icon: <path d="M5 27l1.5-6L22 5.5a3.2 3.2 0 0 1 4.5 4.5L11 25.5zM20 7.5l4.5 4.5" />,
   },
 ];
 
@@ -75,7 +82,7 @@ export default function Home() {
 
         <section
           data-tour="paths"
-          className="sy-home-in grid gap-5 sm:grid-cols-3"
+          className="sy-home-in grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
           style={{ animationDelay: "0.15s" }}
         >
           {PATHS.map((p) => (
@@ -129,7 +136,10 @@ export default function Home() {
           <p style={{ fontFamily: "var(--font-hand)", fontSize: "1.25rem" }}>
             Grown with care by a student, for anyone carrying something heavy.
           </p>
-          <InstallButton />
+          <div className="flex flex-wrap items-start gap-3">
+            <InstallButton />
+            <ComfortMenu />
+          </div>
           <p>
             If it ever feels too heavy, Tele-MANAS (India) is free at 14416, any time.{" "}
             <Link href="/about" className="underline underline-offset-4">About</Link>{" · "}

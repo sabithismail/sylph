@@ -276,11 +276,11 @@ export default function PostCard({
         </Link>
         {view.edited && <span className="text-xs text-sage">edited</span>}
         <button type="button" className={act} onClick={like} aria-pressed={isLiked}>
-          {isLiked ? "♥" : "♡"} {likes}
+          {isLiked ? "♥" : "♡"} <span data-count>{likes}</span>
         </button>
         <button type="button" className={act} onClick={() => setRxOpen((v) => !v)} aria-expanded={rxOpen} aria-label="React with a feeling">
           {used.length ? used.map((r) => <ReactionIcon key={r.id} name={r.icon} size={15} />) : <PetalIcon size={15} />}
-          {total > 0 ? ` ${total}` : ""}
+          {total > 0 && <span data-count>{total}</span>}
         </button>
         {post.visibility === "public" && (
           <button type="button" className={act} onClick={share}>Share link</button>
