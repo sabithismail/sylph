@@ -5,6 +5,7 @@ import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
 import Loader from "./Loader";
 import ReadAloud from "./ReadAloud";
+import PoemPicture from "./PoemPicture";
 import WriteTools from "./WriteTools";
 import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
@@ -358,6 +359,7 @@ export default function PoemWizard() {
               {copied ? "Copied" : "Copy poem"}
             </button>
             <ReadAloud title={result.title} text={result.poem} />
+            <PoemPicture title={result.title} text={result.poem} kind="poem" />
             <button type="button" className={btnGhost} onClick={write} disabled={loading}>
               {loading ? "Writing…" : "Write another version"}
             </button>

@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
 import ReadAloud from "./ReadAloud";
+import PoemPicture from "./PoemPicture";
 import WriteTools from "./WriteTools";
 import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
@@ -282,6 +283,7 @@ export default function StoryWizard() {
               {loading ? "Writing…" : "Write another version"}
             </button>
             <ReadAloud title={result.title} text={result.story} kind="story" />
+            <PoemPicture title={result.title} text={result.story} kind="story" />
             <button type="button" className={btnGhost} onClick={() => setStep("shape")}>Change the shape</button>
             <button type="button" className={btnGhost} onClick={startOver}>Start over</button>
           </div>

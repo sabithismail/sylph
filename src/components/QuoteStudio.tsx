@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
+import PoemPicture from "./PoemPicture";
 import WriteTools from "./WriteTools";
 import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
@@ -182,6 +183,7 @@ export default function QuoteStudio() {
         </div>
       )}
       {shown && (tab === "random" || mine) && <Stylist text={shown} kind="quote" />}
+      {shown && (tab === "random" || mine) && <PoemPicture text={shown} kind="quote" />}
     </div>
   );
 }

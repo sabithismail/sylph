@@ -127,3 +127,18 @@ export const BookIcon = (p: P) => (
     <path d="M5 17a3 3 0 0 1 3-3h10" />
   </Svg>
 );
+
+export const PictureIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+    <circle cx="9" cy="10" r="1.7" />
+    <path d="M4 17l5-4.5 3.5 3L16 12l4.5 4.5" />
+  </Svg>
+);
+
+export const FilmIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3.5" y="5" width="17" height="14" rx="3" />
+    <path d="M10 9.5v5l4.5-2.5z" />
+  </Svg>
+);
