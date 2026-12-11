@@ -21,7 +21,7 @@ const pretty = (k: string) => k.replace("_", " ").replace("lamppost", "lamp post
 
 function pickMime(): string {
   if (typeof MediaRecorder === "undefined") return "";
-  const list = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
+  const list = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
   return list.find((m) => MediaRecorder.isTypeSupported(m)) ?? "";
 }
 
@@ -122,7 +122,7 @@ export default function PoemPicture({ title, text, kind }: { title?: string; tex
   }, [open, phase, shown, seed, recording]);
 
   /* ---- save the picture ---- */
-  const savePicture = useCallback(() => {
+  const savePicture = useCallback((share = false) => {
     if (!shown) return;
     const cv = document.createElement("canvas");
     cv.width = 1080;
@@ -132,13 +132,17 @@ export default function PoemPicture({ title, text, kind }: { title?: string; tex
     drawKeyArt(ctx, shown, seed, 5, true);
     cv.toBlob((b) => {
       if (!b) return setNote("Couldn't save the picture. Try again.");
+      if (share) {
+        const file = new File([b], "sylph-picture.png", { type: "image/png" });
+        if (navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file], title: title ?? "Made with Sylph" }).catch(() => {}); return; }
+      }
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b);
       a.download = "sylph-picture.png";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }, "image/png");
-  }, [shown, seed]);
+  }, [shown, seed, title]);
 
   /* ---- cut the film ---- */
   async function makeVideo() {
@@ -283,9 +287,12 @@ export default function PoemPicture({ title, text, kind }: { title?: string; tex
           )}
 
           <div className="flex flex-wrap gap-3">
-            <button type="button" className={btnPrimary} onClick={savePicture} disabled={recording}>
+            <button type="button" className={btnPrimary} onClick={() => savePicture()} disabled={recording}>
               <PictureIcon size={18} /> Save picture
             </button>
+            {typeof navigator !== "undefined" && "canShare" in navigator && (
+              <button type="button" className={btnGhost} onClick={() => savePicture(true)} disabled={recording}>Share picture</button>
+            )}
             {canRecord && (
               <button type="button" className={btnPrimary} onClick={makeVideo} disabled={recording}>
                 <FilmIcon size={18} /> {recording ? "Recording…" : "Make a film"}
