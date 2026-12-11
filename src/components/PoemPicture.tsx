@@ -36,7 +36,7 @@ function without(board: Storyboard, hidden: Set<Kind>): Storyboard {
 }
 
 /** After a piece is written: Sylph imagines it, paints one picture, and can cut a short film with the words and music. */
-export default function PoemPicture({ title, text, kind }: { title?: string; text: string; kind: "poem" | "story" | "quote" }) {
+export default function PoemPicture({ title, text, kind, onScene }: { title?: string; text: string; kind: "poem" | "story" | "quote"; onScene?: (b: Storyboard | null) => void }) {
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<"idle" | "imagining" | "ready">("idle");
   const [board, setBoard] = useState<Storyboard | null>(null);
@@ -58,6 +58,7 @@ export default function PoemPicture({ title, text, kind }: { title?: string; tex
     return [...new Set(all)];
   }, [board]);
 
+  useEffect(() => { onScene?.(shown); }, [shown, onScene]);
   useEffect(() => setCanRecord(!!pickMime() && "captureStream" in HTMLCanvasElement.prototype), []);
   useEffect(() => () => { if (video) URL.revokeObjectURL(video.url); }, [video]);
 

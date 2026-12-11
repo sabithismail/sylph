@@ -25,7 +25,8 @@ export type PostRow = {
   like_count: number;
   created_at: string;
   edited_at: string | null;
+  scene?: unknown;
 };
 
 export const POST_COLUMNS =
-  "id,author_id,author_name,kind,title,body,template,font,contrast,visibility,like_count,created_at,edited_at";
+  "id,author_id,author_name,kind,title,body,template,font,contrast,visibility,like_count,created_at,edited_at,scene";

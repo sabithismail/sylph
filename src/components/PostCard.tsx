@@ -9,6 +9,7 @@ import { CARE_MESSAGE } from "@/lib/poem";
 import { blockUser } from "@/lib/blocks";
 import { REACTIONS, noReacts, type ReactionId, type Reacts } from "@/lib/reactions";
 import StyledCard from "./StyledCard";
+import PostPicture from "./PostPicture";
 import Tilt from "./Tilt";
 import Avatar from "./Avatar";
 import OwnerMark from "./OwnerMark";
@@ -260,6 +261,7 @@ export default function PostCard({
               )}
             </div>
           </Tilt>
+          {post.scene != null && <PostPicture scene={post.scene} body={view.body} title={view.title} kind={post.kind} id={post.id} />}
           {long && open && (
             <button type="button" onClick={() => setOpen(false)} aria-expanded className="self-center text-sm text-sage underline underline-offset-4">
               Fold it back

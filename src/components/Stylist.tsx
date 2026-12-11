@@ -4,6 +4,7 @@ import { toBlob } from "html-to-image";
 import { useEffect, useId, useRef, useState } from "react";
 import StyledCard from "./StyledCard";
 import PostPanel from "./PostPanel";
+import type { Storyboard } from "@/lib/film/types";
 import { CONTRASTS, FONTS, TEMPLATES, type Contrast } from "@/lib/styles";
 
 const KEY = "sylph-style";
@@ -15,10 +16,12 @@ export default function Stylist({
   title,
   text,
   kind,
+  scene,
 }: {
   title?: string;
   text: string;
   kind: "poem" | "story" | "quote";
+  scene?: Storyboard | null;
 }) {
   const uid = useId();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -128,7 +131,7 @@ export default function Stylist({
       <StyledCard ref={cardRef} title={title} text={text} kind={kind} template={t} font={f} contrast={c} />
 
       <div ref={postRef}>
-        <PostPanel kind={kind} title={title ?? ""} text={text} template={t} font={f} contrast={c} onPosted={() => setPosted(true)} />
+        <PostPanel kind={kind} title={title ?? ""} text={text} template={t} font={f} contrast={c} scene={scene} onPosted={() => setPosted(true)} />
       </div>
 
       <fieldset className="flex flex-col gap-2">

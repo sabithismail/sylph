@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
 import PoemPicture from "./PoemPicture";
+import type { Storyboard } from "@/lib/film/types";
 import WriteTools from "./WriteTools";
 import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
@@ -26,6 +27,7 @@ function pick(not?: number) {
 }
 
 export default function QuoteStudio() {
+  const [scene, setScene] = useState<Storyboard | null>(null);
   const uid = useId();
   const [mood, setMood] = useState<MoodId | "">("");
   const [tab, setTab] = useState<Tab>("random");
@@ -182,8 +184,8 @@ export default function QuoteStudio() {
           </div>
         </div>
       )}
-      {shown && (tab === "random" || mine) && <Stylist text={shown} kind="quote" />}
-      {shown && (tab === "random" || mine) && <PoemPicture text={shown} kind="quote" />}
+      {shown && (tab === "random" || mine) && <Stylist text={shown} kind="quote" scene={scene} />}
+      {shown && (tab === "random" || mine) && <PoemPicture text={shown} kind="quote" onScene={setScene} />}
     </div>
   );
 }

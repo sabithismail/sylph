@@ -5,6 +5,7 @@ import { authedPost } from "@/lib/api";
 import Stylist from "./Stylist";
 import ReadAloud from "./ReadAloud";
 import PoemPicture from "./PoemPicture";
+import type { Storyboard } from "@/lib/film/types";
 import WriteTools from "./WriteTools";
 import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
@@ -26,6 +27,7 @@ const h2 = "text-4xl text-mist sm:text-5xl";
 const script = { fontFamily: "var(--font-script)", fontWeight: 700 } as const;
 
 export default function StoryWizard() {
+  const [scene, setScene] = useState<Storyboard | null>(null);
   const uid = useId();
   const [mood, setMood] = useState<MoodId | "">("");
   const [step, setStep] = useState<Step>("past");
@@ -272,7 +274,7 @@ export default function StoryWizard() {
             style={{ fontFamily: "var(--font-hand)", fontSize: "1.5rem", lineHeight: 1.5 }}
           />
           <p className="text-sm text-sage">{count} words · Tap the story to change anything. It&apos;s yours now.</p>
-          <Stylist title={result.title} text={result.story} kind="story" />
+          <Stylist title={result.title} text={result.story} kind="story" scene={scene} />
           {error && (
             <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">{error}<OwnWordsHint error={error} /></p>
           )}
@@ -283,7 +285,7 @@ export default function StoryWizard() {
               {loading ? "Writing…" : "Write another version"}
             </button>
             <ReadAloud title={result.title} text={result.story} kind="story" />
-            <PoemPicture title={result.title} text={result.story} kind="story" />
+            <PoemPicture title={result.title} text={result.story} kind="story" onScene={setScene} />
             <button type="button" className={btnGhost} onClick={() => setStep("shape")}>Change the shape</button>
             <button type="button" className={btnGhost} onClick={startOver}>Start over</button>
           </div>

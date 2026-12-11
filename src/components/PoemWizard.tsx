@@ -6,6 +6,7 @@ import Stylist from "./Stylist";
 import Loader from "./Loader";
 import ReadAloud from "./ReadAloud";
 import PoemPicture from "./PoemPicture";
+import type { Storyboard } from "@/lib/film/types";
 import WriteTools from "./WriteTools";
 import OwnWordsHint from "./OwnWordsHint";
 import MoodPicker from "./MoodPicker";
@@ -40,6 +41,7 @@ const btnGhost =
   "rounded-full border border-stone px-5 py-3 text-base text-mist transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]";
 
 export default function PoemWizard() {
+  const [scene, setScene] = useState<Storyboard | null>(null);
   const uid = useId();
   const [mood, setMood] = useState<MoodId | "">("");
   const [step, setStep] = useState<Step>("story");
@@ -345,7 +347,7 @@ export default function PoemWizard() {
             style={{ fontFamily: "var(--font-hand)", fontSize: "1.65rem", lineHeight: 1.45 }}
           />
           <p className="text-sm text-sage">Tap the poem to change any word. It&apos;s yours now.</p>
-          <Stylist title={result.title} text={result.poem} kind="poem" />
+          <Stylist title={result.title} text={result.poem} kind="poem" scene={scene} />
 
           {error && (
             <p role="alert" className="rounded-xl border border-stone bg-deep p-4 text-base text-mist">
@@ -359,7 +361,7 @@ export default function PoemWizard() {
               {copied ? "Copied" : "Copy poem"}
             </button>
             <ReadAloud title={result.title} text={result.poem} />
-            <PoemPicture title={result.title} text={result.poem} kind="poem" />
+            <PoemPicture title={result.title} text={result.poem} kind="poem" onScene={setScene} />
             <button type="button" className={btnGhost} onClick={write} disabled={loading}>
               {loading ? "Writing…" : "Write another version"}
             </button>

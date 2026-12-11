@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StyledCard from "@/components/StyledCard";
+import PostPicture from "@/components/PostPicture";
 import { excerpt, getPublicPost } from "@/lib/publicPost";
 
 type Props = { params: Promise<{ id: string }> };
@@ -29,6 +30,7 @@ export default async function SharedPost({ params }: Props) {
       {post ? (
         <>
           <StyledCard title={post.title} text={post.body} kind={post.kind} template={post.template} font={post.font} contrast={post.contrast} />
+          {post.scene != null && <PostPicture scene={post.scene} body={post.body} title={post.title} kind={post.kind} id={post.id} />}
           <p className="text-base text-mist">
             Shared by{" "}
             <Link href={`/spirit/${encodeURIComponent(post.author_name)}`} className="underline underline-offset-4">
